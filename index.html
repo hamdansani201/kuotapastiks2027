@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadual Baki / Lebihan Kuota Pendaftaran PASTI 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --green: #124f3c;
+      --deep: #0a342a;
+      --lime: #dafa93;
+      --cream: #f5f6ef;
+      --muted: #688077;
+      --line: #dce7de;
+      --white: #fff;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--deep);
+      font-family: "DM Sans", sans-serif;
+    }
+    button, input, select, textarea { font-family: "DM Sans", sans-serif; }
+    button { cursor: pointer; transition: all 0.15s ease; }
+    button:disabled { cursor: wait; opacity: .55; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #89b929; outline-offset: 3px; }
+    
+    .shell {
+      max-width: 1360px;
+      margin: auto;
+      padding: 26px clamp(18px, 4vw, 60px) 70px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 14px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+    }
+    .brand-mark svg { width: 23px; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    
+    /* Status Paparan Langsung dengan Animasi Denyutan */
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #70bd49;
+      position: relative;
+    }
+    .dot.active::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: rgba(112, 189, 73, 0.4);
+      animation: pulse 2s infinite;
+    }
+    .dot.offline { background: #e09f3e; }
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(0.8); opacity: 0; }
+    }
+
+    .ghost {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--green);
+      border-radius: 100px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ghost svg { width: 15px; height: 15px; }
+    .ghost:hover { background: var(--lime); }
+    .ghost.danger { color: #a3422e; border-color: #f0d0c9; }
+    .ghost.danger:hover { background: #fdf0ed; }
+    
+    .panel {
+      background: #e7efdf;
+      border: 1px solid #d6e5d0;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .panel p {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      flex: 1;
+      min-width: 180px;
+    }
+    .panel input {
+      flex: 1;
+      min-width: 160px;
+      border: 1px solid #cddccb;
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--deep);
+    }
+    .primary {
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .primary svg { width: 17px; height: 17px; }
+    .primary:hover { filter: brightness(1.1); }
+    
+    .msg {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a3422e;
+      margin: 0 0 8px;
+    }
+    .msg.ok { color: var(--green); }
+
+    .hero {
+      background: var(--green);
+      color: white;
+      border-radius: 30px;
+      padding: clamp(28px, 5vw, 62px);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      min-height: 280px;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(218, 250, 147, .19);
+      border-radius: 50%;
+      right: -115px;
+      top: -190px;
+      box-shadow: 0 0 0 70px rgba(218, 250, 147, .045), 0 0 0 140px rgba(218, 250, 147, .035);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 800;
+      color: var(--lime);
+      margin: 0 0 16px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; }
+    h1 {
+      font-size: clamp(30px, 4.4vw, 57px);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
+    .hero-copy {
+      color: #c8dfd1;
+      font-size: 15px;
+      margin: 0 0 22px;
+      max-width: 550px;
+      line-height: 1.6;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--wa);
+      color: #073b1d;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 100px;
+      padding: 13px 22px;
+      text-decoration: none;
+      border: 0;
+    }
+    .wa-btn svg { width: 18px; height: 18px; }
+    .wa-btn:hover { filter: brightness(1.07); }
+    
+    .hero-total {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, .11);
+      border: 1px solid rgba(255, 255, 255, .17);
+      border-radius: 22px;
+      padding: 20px 26px;
+      min-width: 175px;
+      backdrop-filter: blur(5px);
+    }
+    .hero-total span {
+      display: block;
+      font-size: 12px;
+      color: #d5e8db;
+      font-weight: 700;
+    }
+    .hero-total strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 56px;
+      line-height: 1.1;
+      letter-spacing: -.06em;
+      color: var(--lime);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0 34px;
+    }
+    .summary-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 23px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-card p {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 7px;
+    }
+    .summary-card strong {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 38px;
+      letter-spacing: -.05em;
+    }
+    .age-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: #eff8d9;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin: 0 0 18px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 25px;
+      letter-spacing: -.04em;
+      margin: 0 0 4px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+    .meta-tags {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .count-tag {
+      background: #e8eee5;
+      color: var(--green);
+      border-radius: 100px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sync-tag {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 100px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .list { display: grid; gap: 14px; }
+    .pasti-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      padding: 20px 24px;
+      box-shadow: 0 5px 20px rgba(22, 69, 48, .025);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pasti-card.flash {
+      box-shadow: 0 0 0 2px #89b929, 0 8px 25px rgba(22, 69, 48, .08);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pasti-name {
+      font-family: "DM Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--deep);
+      line-height: 1.35;
+    }
+    .card-total {
+      border-radius: 12px;
+      background: #eff7e4;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 80px;
+    }
+    .card-total.neg { background: #fdf0ed; }
+    .card-total.neg b { color: #a3422e; }
+    .card-total small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .card-total b {
+      font-size: 22px;
+      line-height: 1.15;
+      color: var(--green);
+    }
+    .del-btn {
+      border: 1px solid #f0d0c9;
+      background: #fff8f6;
+      color: #a3422e;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .del-btn:hover { background: #fbe4df; }
+    .del-btn svg { width: 13px; height: 13px; }
+
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .age-cell {
+      background: #f7f9f5;
+      border: 1px solid #edf1e9;
+      border-radius: 15px;
+      padding: 14px;
+    }
+    .age-cell .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #567163;
+      margin-bottom: 11px;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .stepper button {
+      height: 38px;
+      width: 38px;
+      flex: none;
+      border: 1px solid #d9e5d9;
+      background: #fff;
+      color: var(--green);
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+    .stepper button:hover { background: var(--lime); }
+    .stepper button:active { transform: scale(0.94); }
+    .val {
+      flex: 1;
+      text-align: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 25px;
+      color: var(--deep);
+    }
+    .val.neg { color: #a3422e; }
+    .val.zero { color: var(--muted); }
+
+    .interest {
+      margin-top: 40px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(22px, 4vw, 40px);
+    }
+    .interest h2 {
+      font-size: 25px;
+      letter-spacing: -.04em;
+      margin: 0 0 6px;
+    }
+    .interest > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 22px;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #567163;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid #cddccb;
+      background: #fbfcf8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--deep);
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .send { background: var(--wa); color: #073b1d; }
+    
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 35px;
+      padding-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--green); font-weight: 800; }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero-total { width: max-content; }
+      .summary { gap: 8px; }
+      .summary-card { padding: 16px; display: block; }
+      .summary-card strong { font-size: 30px; }
+      .age-icon { display: none; }
+      .age-grid { grid-template-columns: 1fr; }
+      .age-cell { display: flex; align-items: center; justify-content: space-between; }
+      .age-cell .lbl { margin: 0; }
+      .stepper { width: 175px; }
+      .fields { grid-template-columns: 1fr; }
+      .primary.send { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i data-lucide="sprout"></i></div>
+        <span>PASTI · KOTA SAMARAHAN</span>
+      </div>
+      <div class="top-actions">
+        <div class="live" id="live-badge">
+          <span class="dot active" id="live-dot"></span>
+          <span id="live-text">Paparan langsung</span>
+        </div>
+        <button id="admin-toggle" class="ghost" type="button"><i data-lucide="lock"></i> <span>Admin</span></button>
+      </div>
+    </header>
+
+    <!-- Borang Kata Laluan Admin -->
+    <form id="pin-form" class="panel" hidden>
+      <p>Masukkan kata laluan admin untuk mengemas kini kuota secara langsung.</p>
+      <input id="pin" type="password" autocomplete="off" placeholder="Kata laluan admin" aria-label="Kata laluan admin">
+      <button class="primary" type="submit">Masuk</button>
+      <button class="ghost" id="pin-cancel" type="button">Batal</button>
+    </form>
+    <div id="pin-msg" class="msg" role="alert"></div>
+
+    <!-- Bar Kawalan Admin -->
+    <div id="admin-bar" class="panel" hidden>
+      <p><strong>Mod Admin Aktif:</strong> Setiap perubahan akan dikemas kini terus kepada semua pelawat.</p>
+      <button class="primary" id="toggle-add-pasti" type="button" style="padding: 9px 15px; font-size: 12px;"><i data-lucide="plus-circle"></i> Tambah Premis</button>
+      <button class="ghost" id="reset-btn" type="button" title="Pulihkan angka asal"><i data-lucide="rotate-ccw"></i> Set Semula</button>
+      <button class="ghost" id="logout" type="button"><i data-lucide="log-out"></i> Log keluar</button>
+    </div>
+
+    <!-- Borang Tambah Premis PASTI (Mod Admin) -->
+    <form id="add-pasti-form" class="panel" style="background: #f0f6ea;" hidden>
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <strong style="font-size: 14px; color: var(--green);">Tambah Premis PASTI Baharu</strong>
+        <button type="button" id="cancel-add-pasti" class="ghost" style="padding: 5px 10px; font-size: 11px;">Tutup</button>
+      </div>
+      <input id="new-pasti-name" type="text" required placeholder="Nama premis (cth: PASTI Al Hidayah)" style="flex: 2; min-width: 220px;">
+      <input id="new-pasti-4" type="number" placeholder="Kuota 4 thn (0)" style="max-width: 130px;">
+      <input id="new-pasti-5" type="number" placeholder="Kuota 5 thn (0)" style="max-width: 130px;">
+      <input id="new-pasti-6" type="number" placeholder="Kuota 6 thn (0)" style="max-width: 130px;">
+      <button class="primary" type="submit"><i data-lucide="check"></i> Simpan Premis</button>
+    </form>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Pusat Asuhan Tunas Islam</p>
+          <h1 id="page-title">Jadual Baki / Lebihan Kuota Pendaftaran PASTI 2027</h1>
+          <p class="hero-copy">Susunan umur: 4 tahun, 5 tahun, 6 tahun. Nilai positif (+) menunjukkan baki kekosongan; nilai negatif (−) menunjukkan lebihan pendaftaran (senarai menunggu).</p>
+          <a class="wa-btn" href="https://wa.me/60196562565?text=Salam%2C%20saya%20berminat%20untuk%20mendaftarkan%20anak%20di%20PASTI." target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Berminat? WhatsApp Admin</a>
+        </div>
+        <div class="hero-total">
+          <span>Jumlah keseluruhan</span><strong id="grand-total">+27</strong>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="Ringkasan mengikut umur">
+        <div class="summary-card"><div><p>Umur 4 tahun</p><strong id="summary-4">+8</strong></div><div class="age-icon">04</div></div>
+        <div class="summary-card"><div><p>Umur 5 tahun</p><strong id="summary-5">+10</strong></div><div class="age-icon">05</div></div>
+        <div class="summary-card"><div><p>Umur 6 tahun</p><strong id="summary-6">+9</strong></div><div class="age-icon">06</div></div>
+      </section>
+
+      <section aria-labelledby="list-title">
+        <div class="section-head">
+          <div>
+            <h2 id="list-title">Senarai PASTI</h2>
+            <p>Baki atau lebihan kuota bagi setiap cawangan PASTI (dikemas kini secara masa nyata).</p>
+          </div>
+          <div class="meta-tags">
+            <span id="last-sync" class="sync-tag">Menyambung...</span>
+            <span id="pasti-count" class="count-tag">6 PASTI</span>
+          </div>
+        </div>
+        <div id="status" class="msg" role="status" aria-live="polite"></div>
+        <div id="pasti-list" class="list"></div>
+      </section>
+
+      <section id="berminat" class="interest" aria-labelledby="interest-title">
+        <h2 id="interest-title">Borang berminat di PASTI</h2>
+        <p>Isi maklumat di bawah. Mesej akan dibuka terus dalam WhatsApp untuk dihantar kepada admin Kota Samarahan.</p>
+        <form id="interest-form">
+          <div class="fields">
+            <div class="field"><label for="f-name">Nama</label><input id="f-name" type="text" maxlength="100" required placeholder="Nama penjaga"></div>
+            <div class="field"><label for="f-age">Umur anak</label>
+              <select id="f-age" required>
+                <option value="">Pilih umur</option>
+                <option>4 tahun</option><option>5 tahun</option><option>6 tahun</option>
+              </select>
+            </div>
+            <div class="field full"><label for="f-pasti">PASTI pilihan</label><select id="f-pasti"></select></div>
+            <div class="field full"><label for="f-note">Pertanyaan lain</label><textarea id="f-note" maxlength="500" placeholder="Tulis pertanyaan anda (jika ada)"></textarea></div>
+          </div>
+          <button class="primary send" type="submit"><i data-lucide="send"></i> Hantar melalui WhatsApp</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <span>PASTI Kawasan Kota Samarahan · Admin: <a href="https://wa.me/60196562565" target="_blank" rel="noopener">019-656 2565</a></span>
+      <span id="footer-pin-hint"></span>
+    </footer>
+  </div>
+
+  <!-- Firebase SDK untuk Kemas Kini Langsung (Real-Time Sync) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Tetapan Utama
+    const WA = '60196562565';
+    const ADMIN_PASSCODE = 'pasti2027'; // Kata laluan untuk mod admin
+    const ages = [4, 5, 6];
+
+    // Data permulaan
+    const initialRows = [
+      { id: 'al-falah', name: 'PASTI Al Falah', age_4: 3, age_5: 1, age_6: 2 },
+      { id: 'raudhah', name: 'PASTI Raudhah', age_4: 1, age_5: 3, age_6: 0 },
+      { id: 'raudhatul-ilmi-1', name: 'PASTI Raudhatul Ilmi 1', age_4: 2, age_5: 0, age_6: 1 },
+      { id: 'raudhatul-ilmi-2', name: 'PASTI Raudhatul Ilmi 2', age_4: 2, age_5: -1, age_6: 3 },
+      { id: 'raudhatul-ilmi-3', name: 'PASTI Raudhatul Ilmi 3', age_4: 1, age_5: 6, age_6: 3 },
+      { id: 'raudhatul-ilmi-4', name: 'PASTI Raudhatul Ilmi 4', age_4: -1, age_5: 1, age_6: 0 }
+    ];
+
+    // Elemen DOM
+    const list = document.getElementById('pasti-list');
+    const statusEl = document.getElementById('status');
+    const lastSyncEl = document.getElementById('last-sync');
+    const liveDot = document.getElementById('live-dot');
+    const liveText = document.getElementById('live-text');
+    const pastiSelect = document.getElementById('f-pasti');
+
+    // Keadaan Aplikasi
+    let liveData = {};
+    let deletedIds = new Set();
+    let isAdmin = false;
+    let currentUser = null;
+    let db = null;
+    let appId = 'pasti-samarahan-2027';
+
+    // Fungsi Utiliti
+    const clean = v => Math.max(-999, Math.min(999, Math.trunc(Number(v) || 0)));
+    const fmt = v => {
+      const n = clean(v);
+      return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
+    };
+    const say = (t, isOk = false) => {
+      statusEl.textContent = t;
+      statusEl.className = isOk ? 'msg ok' : 'msg';
+    };
+
+    // Gabungkan senarai asal dengan premis baharu dari pangkalan data
+    const getRows = () => {
+      const mergedMap = new Map();
+      initialRows.forEach(r => {
+        if (!deletedIds.has(r.id)) {
+          mergedMap.set(r.id, { ...r, ...(liveData[r.id] || {}), isDefault: true });
+        }
+      });
+      Object.entries(liveData).forEach(([id, data]) => {
+        if (!deletedIds.has(id) && !data.deleted && !mergedMap.has(id) && data.name) {
+          mergedMap.set(id, { id, ...data, isDefault: false });
+        }
+      });
+      return Array.from(mergedMap.values());
+    };
+
+    function updateDropdownOptions(rows) {
+      const currentVal = pastiSelect.value;
+      pastiSelect.innerHTML = '<option value="Mana-mana PASTI">Mana-mana PASTI</option>' +
+        rows.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+      if ([...pastiSelect.options].some(o => o.value === currentVal)) {
+        pastiSelect.value = currentVal;
+      }
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      lastSyncEl.textContent = 'Kemas kini: ' + timeStr;
+    }
+
+    // Membina Kad PASTI
+    function makeCard(r) {
+      const card = document.createElement('article');
+      card.className = 'pasti-card';
+      card.dataset.id = r.id;
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'card-title-wrap';
+
+      const h = document.createElement('h3');
+      h.className = 'pasti-name';
+      h.textContent = r.name;
+      titleWrap.append(h);
+
+      // Butang padam untuk premis tambahan dalam mod admin
+      if (isAdmin && !r.isDefault) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-btn';
+        delBtn.innerHTML = '<i data-lucide="trash-2"></i> Padam';
+        delBtn.addEventListener('click', () => {
+          if (delBtn.dataset.confirm === '1') {
+            removePremis(r.id, r.name);
+          } else {
+            delBtn.dataset.confirm = '1';
+            delBtn.innerHTML = '<i data-lucide="alert-circle"></i> Sahkan Padam?';
+            lucide.createIcons();
+            setTimeout(() => {
+              if (delBtn.isConnected) {
+                delBtn.dataset.confirm = '0';
+                delBtn.innerHTML = '<i data-lucide="trash-2"></i> Padam';
+                lucide.createIcons();
+              }
+            }, 3500);
+          }
+        });
+        titleWrap.append(delBtn);
+      }
+
+      const badge = document.createElement('div');
+      badge.className = 'card-total';
+      badge.innerHTML = '<small>Jumlah</small><b>0</b>';
+
+      top.append(titleWrap, badge);
+      card.append(top);
+
+      const grid = document.createElement('div');
+      grid.className = 'age-grid';
+
+      ages.forEach(age => {
+        const cell = document.createElement('div');
+        cell.className = 'age-cell';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'lbl';
+        lbl.textContent = 'Umur ' + age + ' tahun';
+
+        const val = document.createElement('span');
+        val.className = 'val';
+        val.dataset.age = age;
+
+        if (isAdmin) {
+          const step = document.createElement('div');
+          step.className = 'stepper';
+
+          const minus = document.createElement('button');
+          minus.type = 'button';
+          minus.textContent = '−';
+          minus.setAttribute('aria-label', 'Tolak kuota umur ' + age + ' untuk ' + r.name);
+
+          const plus = document.createElement('button');
+          plus.type = 'button';
+          plus.textContent = '+';
+          plus.setAttribute('aria-label', 'Tambah kuota umur ' + age + ' untuk ' + r.name);
+
+          minus.addEventListener('click', () => bumpQuota(r.id, age, -1));
+          plus.addEventListener('click', () => bumpQuota(r.id, age, 1));
+
+          step.append(minus, val, plus);
+          cell.append(lbl, step);
+        } else {
+          cell.style.display = 'flex';
+          cell.style.alignItems = 'center';
+          cell.style.justifyContent = 'space-between';
+          lbl.style.marginBottom = '0';
+          val.style.flex = 'none';
+          cell.append(lbl, val);
+        }
+
+        grid.append(cell);
+      });
+
+      card.append(grid);
+      return card;
+    }
+
+    // Papar & Kemas Kini UI
+    function render(flashId = null) {
+      const rows = getRows();
+      const activeIds = new Set(rows.map(r => r.id));
+
+      // Buang kad yang telah dipadam
+      [...list.children].forEach(el => {
+        if (!activeIds.has(el.dataset.id)) el.remove();
+      });
+
+      rows.forEach(r => {
+        let card = [...list.children].find(el => el.dataset.id === r.id);
+        if (!card) {
+          card = makeCard(r);
+          list.append(card);
+          lucide.createIcons();
+        }
+
+        if (flashId === r.id) {
+          card.classList.remove('flash');
+          void card.offsetWidth;
+          card.classList.add('flash');
+          setTimeout(() => card.classList.remove('flash'), 700);
+        }
+
+        ages.forEach(a => {
+          const num = clean(r['age_' + a]);
+          const valEl = card.querySelector('[data-age="' + a + '"]');
+          valEl.textContent = fmt(num);
+          valEl.className = 'val' + (num < 0 ? ' neg' : num === 0 ? ' zero' : '');
+        });
+
+        const totalRow = ages.reduce((n, a) => n + clean(r['age_' + a]), 0);
+        const badge = card.querySelector('.card-total');
+        badge.querySelector('b').textContent = fmt(totalRow);
+        badge.className = totalRow < 0 ? 'card-total neg' : 'card-total';
+      });
+
+      ages.forEach(a => {
+        const sumAge = rows.reduce((s, r) => s + clean(r['age_' + a]), 0);
+        document.getElementById('summary-' + a).textContent = fmt(sumAge);
+      });
+
+      const grandTotal = rows.reduce((s, r) => s + ages.reduce((n, a) => n + clean(r['age_' + a]), 0), 0);
+      document.getElementById('grand-total').textContent = fmt(grandTotal);
+      document.getElementById('pasti-count').textContent = rows.length + ' PASTI';
+      updateDropdownOptions(rows);
+    }
+
+    // Tambah Premis PASTI Baharu
+    async function addNewPremis(name, a4, a5, a6) {
+      if (!isAdmin) return;
+      const slug = 'custom-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-4);
+      const payload = {
+        name: name.trim(),
+        age_4: clean(a4),
+        age_5: clean(a5),
+        age_6: clean(a6),
+        updatedAt: Date.now()
+      };
+
+      liveData[slug] = payload;
+      deletedIds.delete(slug);
+      render(slug);
+      updateTimestamp();
+      say(`Premis "${payload.name}" berjaya ditambah.`, true);
+      setTimeout(() => say(''), 3500);
+
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kuota_pasti', slug);
+          await setDoc(docRef, payload);
+        } catch (err) {
+          console.error('Ralat tambah premis:', err);
+          say('Gagal menyimpan premis ke awan. Sila semak sambungan.');
+        }
+      }
+    }
+
+    // Padam Premis Tambahan
+    async function removePremis(id, name) {
+      if (!isAdmin) return;
+      deletedIds.add(id);
+      delete liveData[id];
+      render();
+      updateTimestamp();
+      say(`Premis "${name}" telah dipadam.`, true);
+      setTimeout(() => say(''), 3000);
+
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kuota_pasti', id);
+          await deleteDoc(docRef);
+        } catch (err) {
+          console.error('Ralat padam premis:', err);
+        }
+      }
+    }
+
+    // Kemas kini data ke Firestore (Real-time)
+    async function bumpQuota(id, age, delta) {
+      if (!isAdmin) return;
+
+      const currentRow = getRows().find(r => r.id === id);
+      if (!currentRow) return;
+
+      const updatedFields = {
+        name: currentRow.name,
+        age_4: clean(currentRow.age_4),
+        age_5: clean(currentRow.age_5),
+        age_6: clean(currentRow.age_6),
+        updatedAt: Date.now()
+      };
+      updatedFields['age_' + age] = clean(updatedFields['age_' + age] + delta);
+
+      // Kemas kini paparan tempatan serta-merta (optimistic UI)
+      liveData[id] = updatedFields;
+      render(id);
+      updateTimestamp();
+
+      // Simpan ke pangkalan data langsung jika bersambung
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kuota_pasti', id);
+          await setDoc(docRef, updatedFields, { merge: true });
+          say('');
+        } catch (err) {
+          console.error('Ralat simpan:', err);
+          say('Gagal menyelaraskan ke awan. Sila semak sambungan internet anda.');
+        }
+      }
+    }
+
+    // Set semula semua data ke nilai asal
+    async function resetAllQuotas() {
+      if (!isAdmin) return;
+      say('Menetapkan semula semua angka...', true);
+
+      for (const r of initialRows) {
+        const payload = {
+          name: r.name,
+          age_4: r.age_4,
+          age_5: r.age_5,
+          age_6: r.age_6,
+          updatedAt: Date.now()
+        };
+        liveData[r.id] = payload;
+
+        if (db && currentUser) {
+          try {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kuota_pasti', r.id);
+            await setDoc(docRef, payload);
+          } catch (e) {
+            console.error(e);
+          }
+        }
+      }
+      render();
+      updateTimestamp();
+      say('Semua kuota telah dipulihkan ke nilai asal.', true);
+      setTimeout(() => say(''), 3000);
+    }
+
+    // Inisialisasi Firebase & Pendengar Langsung (onSnapshot)
+    async function initLiveSync() {
+      try {
+        const MANUAL_FIREBASE_CONFIG = {
+          apiKey: "AIzaSyBLbM1UTieTnjGlfdIkeRW82ew5VWszues",
+          authDomain: "kuotapastiks.firebaseapp.com",
+          projectId: "kuotapastiks",
+          storageBucket: "kuotapastiks.firebasestorage.app",
+          messagingSenderId: "224029386728",
+          appId: "1:224029386728:web:cf1518cbf848f0623ae65d"
+        };
+
+        let firebaseConfig = MANUAL_FIREBASE_CONFIG;
+        if (!firebaseConfig && typeof __firebase_config !== 'undefined') {
+          firebaseConfig = JSON.parse(__firebase_config);
+        }
+
+        if (!firebaseConfig) {
+          throw new Error('Tiada konfigurasi Firebase');
+        }
+
+        appId = firebaseConfig.projectId || 'kuotapastiks';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !MANUAL_FIREBASE_CONFIG) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (!user) return;
+
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'kuota_pasti');
+          onSnapshot(colRef, (snapshot) => {
+            let changedId = null;
+            snapshot.docChanges().forEach(change => {
+              if (change.type === 'modified' || change.type === 'added') {
+                changedId = change.doc.id;
+                deletedIds.delete(change.doc.id);
+              } else if (change.type === 'removed') {
+                delete liveData[change.doc.id];
+              }
+            });
+
+            snapshot.forEach((docSnap) => {
+              liveData[docSnap.id] = docSnap.data();
+            });
+
+            liveDot.className = 'dot active';
+            liveText.textContent = 'Paparan langsung';
+            updateTimestamp();
+            render(changedId);
+          }, (error) => {
+            console.error('Ralat pendengar langsung:', error);
+            liveDot.className = 'dot offline';
+            liveText.textContent = 'Mod luar talian';
+            lastSyncEl.textContent = 'Paparan tempatan';
+          });
+        });
+
+      } catch (err) {
+        // Fallback jika dibuka secara fail tempatan tanpa pelayan awan
+        liveDot.className = 'dot offline';
+        liveText.textContent = 'Paparan tempatan';
+        lastSyncEl.textContent = 'Sedia';
+        render();
+      }
+    }
+
+    // Kawalan Mod Admin
+    function setAdminMode(active) {
+      isAdmin = active;
+      try {
+        if (active) sessionStorage.setItem('pasti_admin_active', '1');
+        else sessionStorage.removeItem('pasti_admin_active');
+      } catch (e) {}
+
+      document.getElementById('admin-bar').hidden = !active;
+      document.getElementById('admin-toggle').hidden = active;
+      document.getElementById('pin-form').hidden = true;
+      document.getElementById('add-pasti-form').hidden = true;
+      document.getElementById('pin-msg').textContent = '';
+
+      list.innerHTML = '';
+      render();
+      lucide.createIcons();
+    }
+
+    // Kawalan Borang Tambah Premis
+    document.getElementById('toggle-add-pasti').addEventListener('click', () => {
+      const form = document.getElementById('add-pasti-form');
+      form.hidden = !form.hidden;
+      if (!form.hidden) document.getElementById('new-pasti-name').focus();
+    });
+
+    document.getElementById('cancel-add-pasti').addEventListener('click', () => {
+      document.getElementById('add-pasti-form').hidden = true;
+      document.getElementById('add-pasti-form').reset();
+    });
+
+    document.getElementById('add-pasti-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('new-pasti-name');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const a4 = document.getElementById('new-pasti-4').value;
+      const a5 = document.getElementById('new-pasti-5').value;
+      const a6 = document.getElementById('new-pasti-6').value;
+
+      addNewPremis(name, a4, a5, a6);
+      e.target.reset();
+      e.target.hidden = true;
+    });
+
+    document.getElementById('admin-toggle').addEventListener('click', () => {
+      document.getElementById('pin-form').hidden = false;
+      document.getElementById('pin').focus();
+    });
+
+    document.getElementById('pin-cancel').addEventListener('click', () => {
+      document.getElementById('pin-form').hidden = true;
+      document.getElementById('pin-msg').textContent = '';
+      document.getElementById('pin').value = '';
+    });
+
+    document.getElementById('pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('pin');
+      const msg = document.getElementById('pin-msg');
+      
+      if (input.value.trim() === ADMIN_PASSCODE) {
+        input.value = '';
+        setAdminMode(true);
+      } else {
+        msg.textContent = 'Kata laluan tidak tepat. Sila cuba lagi.';
+        input.focus();
+      }
+    });
+
+    document.getElementById('logout').addEventListener('click', () => setAdminMode(false));
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      // Pengesahan dua langkah tanpa alert/confirm pelayar
+      const btn = document.getElementById('reset-btn');
+      if (btn.dataset.confirm === '1') {
+        btn.dataset.confirm = '0';
+        btn.innerHTML = '<i data-lucide="rotate-ccw"></i> Set Semula';
+        lucide.createIcons();
+        resetAllQuotas();
+      } else {
+        btn.dataset.confirm = '1';
+        btn.innerHTML = '<i data-lucide="alert-triangle"></i> Klik sekali lagi untuk sahkan';
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.dataset.confirm = '0';
+          btn.innerHTML = '<i data-lucide="rotate-ccw"></i> Set Semula';
+          lucide.createIcons();
+        }, 4000);
+      }
+    });
+
+    // Borang Berminat -> WhatsApp
+    document.getElementById('interest-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const age = document.getElementById('f-age').value;
+      const note = document.getElementById('f-note').value.trim();
+      if (!name || !age) return;
+
+      const text = 'Salam, saya berminat untuk mendaftarkan anak di PASTI.\n\n' +
+        'Nama: ' + name + '\n' +
+        'Umur anak: ' + age + '\n' +
+        'PASTI pilihan: ' + pastiSelect.value + '\n' +
+        'Pertanyaan: ' + (note || '-');
+
+      const a = document.createElement('a');
+      a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.append(a);
+      a.click();
+      a.remove();
+    });
+
+    // Mulakan Aplikasi
+    lucide.createIcons();
+    try {
+      if (sessionStorage.getItem('pasti_admin_active') === '1') {
+        isAdmin = true;
+        document.getElementById('admin-bar').hidden = false;
+        document.getElementById('admin-toggle').hidden = true;
+      }
+    } catch (e) {}
+
+    render();
+    initLiveSync();
+  </script>
+</body>
+</html>
